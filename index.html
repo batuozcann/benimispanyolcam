@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Günlük İspanyolca</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="İspanyolca">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F1F4F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1322" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<script>try{var _t=localStorage.getItem("gunluk-ispanyolca-tema");if(_t==="yumusak"||_t==="gece")document.documentElement.setAttribute("data-tema",_t);}catch(e){}</script>
+<style>
+/* Düzen: tek sütun, telefon önce. Altta sabit sekme çubuğu; soru ekranı tam odaklı, sekme çubuğu yok. */
+:root{
+  --bg:#F1F4F9; --surface:#FFFFFF; --ink:#0F1A2E; --muted:#56637A; --line:#D8DEEA;
+  --accent:#C2410C; --accent-ink:#FFFFFF; --accent-soft:#FDE9DD;
+  --good:#17744A; --good-bg:#E2F4EA; --bad:#B3261E; --bad-bg:#FBE8E6; --warn:#9A5B00; --warn-bg:#FFF1D6;
+  --f-display:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0D1322; --surface:#161E31; --ink:#EAEFF9; --muted:#9BA8C0; --line:#2A3555;
+  --accent:#FF9B6A; --accent-ink:#0D1322; --accent-soft:#3A2418;
+  --good:#52C98E; --good-bg:#12301F; --bad:#FF8F84; --bad-bg:#3B1B19; --warn:#F2B54D; --warn-bg:#3A2B0D;
+  color-scheme:dark}}
+/* Görünüm seçenekleri (Daha fazla > Görünüm). Klasik = yukarıdaki asıl renkler, hiçbir şey eklenmez. */
+html[data-tema="yumusak"]{
+  --bg:#EFEBE3; --surface:#F8F5EE; --ink:#2B2A28; --muted:#6B665D; --line:#D9D3C6;
+  --accent:#3F5FB8; --accent-ink:#FFFFFF; --accent-soft:#E3E6F2;
+  --good:#2F7A55; --good-bg:#E1EDE2; --bad:#A8443D; --bad-bg:#F3E3DF; --warn:#8A5E1A; --warn-bg:#F3E8CF}
+@media (prefers-color-scheme: dark){html[data-tema="yumusak"]{
+  --bg:#17181B; --surface:#202226; --ink:#D9D6CE; --muted:#9A978F; --line:#33353A;
+  --accent:#8EA2D8; --accent-ink:#17181B; --accent-soft:#2A3048;
+  --good:#6DBB93; --good-bg:#1B2B22; --bad:#E2938B; --bad-bg:#33201E; --warn:#D9AE63; --warn-bg:#322914;
+  color-scheme:dark}}
+html[data-tema="gece"]{
+  --bg:#17181B; --surface:#202226; --ink:#D9D6CE; --muted:#9A978F; --line:#33353A;
+  --accent:#8EA2D8; --accent-ink:#17181B; --accent-soft:#2A3048;
+  --good:#6DBB93; --good-bg:#1B2B22; --bad:#E2938B; --bad-bg:#33201E; --warn:#D9AE63; --warn-bg:#322914;
+  color-scheme:dark}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg .btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-top:max(14px,env(safe-area-inset-top,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body.noTabs{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.2}
+h1{font-size:1.5rem}h2{font-size:1.3rem}h3{font-size:1.05rem}
+p{margin:0}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1.35rem}
+.brand small{font-family:var(--f-mono);font-weight:500;font-size:.72rem;color:var(--muted);margin-left:8px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.hero{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.hero .muted,.hero .label{color:inherit;opacity:.85}
+.note{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.note .muted{color:inherit}
+
+.btn{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:center;touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.hero .btn.primary{background:var(--accent-ink);color:var(--accent)}
+.btn.ghost{background:transparent}
+.btn.small{min-height:42px;padding:6px 14px;font-size:.92rem}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5}
+.btn:focus-visible,.opt:focus-visible,.tabbar a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.levelbox{display:flex;align-items:center;gap:16px}
+.lvl{font-family:var(--f-mono);font-weight:700;font-size:2.4rem;line-height:1;background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:12px 14px;white-space:nowrap}
+.hero .lvl{background:rgba(255,255,255,.18);color:inherit}
+.chip{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--warn-bg);color:var(--warn)}
+.chip.up{background:var(--good-bg);color:var(--good)}
+.chip.down{background:var(--bad-bg);color:var(--bad)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.tag{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.qtext{font-family:var(--f-display);font-size:1.5rem;line-height:1.3;font-weight:700;text-wrap:balance}
+.blank{display:inline-block;min-width:3.2ch;border-bottom:3px solid var(--accent);margin:0 2px;transform:translateY(-2px)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;text-align:left;min-height:54px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1.05rem;touch-action:manipulation}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:700}
+.opt.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.opt .g{display:block;font-size:.85rem;font-weight:400;color:var(--muted);margin-top:2px}
+.opt.ok .g,.opt.no .g{color:inherit;opacity:.85}
+.why{border-radius:12px;padding:14px 16px;background:var(--accent-soft)}
+.why b{display:block;margin-bottom:4px}
+.trline{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.flag{font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;min-height:40px;cursor:pointer;touch-action:manipulation;align-self:flex-start;padding:0}
+.flag.on{color:var(--warn)}
+
+.trow{display:grid;grid-template-columns:minmax(0,9.5rem) 1fr auto;gap:10px;align-items:center}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar i.weak{background:var(--warn)}
+.num{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);white-space:nowrap}
+.boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bx{border:1px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center}
+.bx b{display:block;font-family:var(--f-mono);font-size:1.3rem}
+.bx span{font-size:.7rem;color:var(--muted)}
+.miss{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.msg{font-size:.92rem;font-weight:600}
+.msg.ok{color:var(--good)}.msg.bad{color:var(--bad)}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+input[type=file]{font:inherit;font-size:16px;max-width:100%}
+ul.plain{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tabbar nav{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabbar a{padding:10px 2px;border-radius:10px;text-align:center;text-decoration:none;color:var(--muted);font-weight:700;font-size:.88rem;white-space:nowrap}
+/* Dersler */
+.ex{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.ex:first-of-type{border-top:0;padding-top:0}
+.exes{font-family:var(--f-display);font-weight:700;font-size:1.15rem;line-height:1.3}
+.lrow{font:inherit;text-align:left;width:100%;min-height:58px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation;display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;gap:10px;align-items:center}
+.lrow:disabled{opacity:.55;cursor:default}
+.lrow .n{font-family:var(--f-mono);font-weight:700;color:var(--muted)}
+.lrow small{display:block;color:var(--muted);font-size:.8rem}
+.lrow.cur{border-color:var(--accent);background:var(--accent-soft)}
+.lrows{display:flex;flex-direction:column;gap:8px}
+/* Kelime sekmesi */
+.big{font-family:var(--f-display);font-size:2rem;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mt{font:inherit;font-weight:600;min-height:52px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;text-align:center}
+.mt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.mt.ok{border-color:var(--good);background:var(--good-bg);color:var(--good);opacity:.8}
+.mt.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.tabbar a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+@media (max-width:420px){.trow{grid-template-columns:1fr auto}.trow .bar{grid-column:1/-1;order:3}.qtext{font-size:1.3rem}}
+@media (prefers-reduced-motion:no-preference){.prog i,.bar i{transition:width .3s ease}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="tabs"></div>
+<script src="bank.js"></script>
+<script src="lessons.js"></script>
+<script src="vocab.js"></script>
+<script src="kelime.js"></script>
+<script>
+"use strict";
+/* ================= Sabitler ================= */
+const TOPICS=["Temel ve sayılar","İsim ve sıfat","Ser, estar, tener","Fiil çekimi","Soru ve cümle yapısı","Edat ve zaman","Geçmiş zaman"];
+const LV=["","A1","A2","B1","B2","C1"];
+const KEY="gunluk-ispanyolca-v1", UNDO=KEY+"-undo";
+const INTERVALS=[1,2,4,7,14];        /* kutu 1..5: kaç gün sonra tekrar */
+const DAILY=10, MIN_NEW=2, PASS=0.7, DAY=864e5;   /* günlük sette en az MIN_NEW yeni soru kalır, gerisi tekrara ayrılır */
+
+/* ================= Durum ================= */
+function today(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY);}
+function fmtDay(d){try{return new Date(d*DAY).toLocaleDateString("tr-TR",{day:"numeric",month:"long",timeZone:"UTC"});}catch(e){return String(d);}}
+function isoDay(d){return new Date(d*DAY).toISOString().slice(0,10);}
+function fresh(){return{v:1,placed:true,est:1,les:{},lastTest:null,levels:[],stats:{},hist:{},cards:{},dailyDone:-1,miss:[],flags:{},packs:[],lastBackup:0,sessions:0,tests:0,hideInstall:false,
+  vcards:{},vhist:{},vflags:{},vpacks:[],vpace:5,vfrom:null,vdone:-1,vsess:0,vknow:[],vlisten:true};}
+function norm(s){const f=fresh();for(const k in f){if(s[k]===undefined||(s[k]===null&&f[k]!==null))s[k]=f[k];}
+  ["stats","hist","cards","flags","les","vcards","vhist","vflags"].forEach(k=>{if(!s[k]||typeof s[k]!=="object"||Array.isArray(s[k]))s[k]=f[k];});
+  ["levels","miss","packs","vpacks","vknow"].forEach(k=>{if(!Array.isArray(s[k]))s[k]=f[k];});return s;}
+function load(){try{const t=localStorage.getItem(KEY);if(!t)return null;const s=JSON.parse(t);return s&&typeof s==="object"&&s.cards&&s.stats?norm(s):null;}catch(e){return null;}}
+let SAVE_ERR=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));SAVE_ERR=false;}catch(e){SAVE_ERR=true;}}
+let S=load()||fresh();
+
+/* ================= Soru bankası (ana banka + Claude paketleri) ================= */
+let _Q=null,_M=null;
+function qs(){if(!_Q){_Q=BANK.concat(S.packs);_M={};_Q.forEach(x=>{_M[x.id]=x;});}return _Q;}
+function byId(id){qs();return _M[id];}
+function dirty(){_Q=null;_M=null;if(typeof vdirty==="function")vdirty();}
+function lesDone(id){const l=S.les[id];return !!(l&&l.done);}
+function nDone(){return LESSONS.filter(l=>lesDone(l.id)).length;}
+function lesIndex(id){return LESSONS.findIndex(l=>l.id===id);}
+function lesNext(){return LESSONS.find(l=>!lesDone(l.id));}
+function elig(x){if(x.les)return lesDone(x.les);const need=x.lvl<=1?5:x.lvl===2?16:24;return nDone()>=need;}
+function usable(x){return !!x&&!S.flags[x.id]&&elig(x);}
+
+function validQ(x){
+  if(!x||typeof x!=="object")return false;
+  const ok=(s,m)=>typeof s==="string"&&s.trim().length>0&&s.length<=m;
+  return Number.isInteger(x.lvl)&&x.lvl>=1&&x.lvl<=5&&TOPICS.includes(x.topic)&&ok(x.text,300)&&x.text.split("___").length<=2
+    &&Array.isArray(x.opts)&&x.opts.length===4&&x.opts.every(o=>ok(o,80))&&new Set(x.opts.map(o=>o.trim().toLowerCase())).size===4
+    &&Number.isInteger(x.a)&&x.a>=0&&x.a<=3&&ok(x.why,400)&&ok(x.tr,300)&&Array.isArray(x.otr)&&x.otr.length===4&&x.otr.every(o=>ok(o,80));
+}
+function cleanQ(x,id){return{id:id,lvl:x.lvl,topic:x.topic,text:x.text.trim(),opts:x.opts.map(o=>o.trim()),a:x.a,why:x.why.trim(),tr:x.tr.trim(),otr:x.otr.map(o=>o.trim())};}
+function keyOf(x){return (x.text+"|"+x.opts.slice().sort().join("|")).toLowerCase().replace(/\s+/g," ");}
+
+/* ================= Yardımcılar ================= */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function levelLabel(e){const f=Math.floor(e),c=Math.ceil(e);return f===c?LV[f]:LV[f]+"–"+LV[c];}
+function blankify(t){return esc(t).replace(/___/g,'<span class="blank"></span>');}
+function pct(x){return x==null?"–":"%"+Math.round(x*100);}
+function standalone(){try{return window.navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches;}catch(e){return false;}}
+
+/* ---- Doğruluk istatistikleri ---- */
+function stat(topic,ok){
+  const s=S.stats[topic]=S.stats[topic]||{n:0,c:0};s.n++;if(ok)s.c++;
+  const d=today();const h=S.hist[d]=S.hist[d]||{};const o=h[topic]=h[topic]||{n:0,c:0};o.n++;if(ok)o.c++;
+  for(const k of Object.keys(S.hist)){if(+k<d-120)delete S.hist[k];}
+}
+function win(t,from,to){const d=today();let n=0,c=0;for(const k in S.hist){const age=d-(+k);if(age>=from&&age<=to&&S.hist[k]&&S.hist[k][t]){n+=S.hist[k][t].n;c+=S.hist[k][t].c;}}return{n,c};}
+function accAll(t){const s=S.stats[t];return s&&s.n?s.c/s.n:null;}
+function accT(t){const r=win(t,0,13);return r.n>=4?r.c/r.n:accAll(t);}
+function trend(t){const a=win(t,0,13),b=win(t,14,41);if(a.n<4||b.n<4)return 0;const d=a.c/a.n-b.c/b.n;return d>=0.15?1:d<=-0.15?-1:0;}
+function weakOrder(){return TOPICS.slice().sort((a,b)=>(accT(a)==null?.5:accT(a))-(accT(b)==null?.5:accT(b)));}
+function weakTopics(){return weakOrder().filter(t=>{const s=S.stats[t];return s&&s.n>=2&&accT(t)<0.75;}).slice(0,2);}
+
+/* ---- Tekrar kutuları ---- */
+function updateCard(id,ok,firstTest){
+  const t=today(),c=S.cards[id];
+  if(!c){S.cards[id]=ok?(firstTest?{box:3,due:t+INTERVALS[2]}:{box:2,due:t+INTERVALS[1]}):{box:1,due:firstTest?t:t+1};return;}
+  if(ok){c.box=Math.min(5,c.box+1);c.due=t+INTERVALS[c.box-1];}else{c.box=1;c.due=t+1;}
+}
+function addMiss(l){S.miss=S.miss.filter(m=>m.id!==l.id);S.miss.unshift({id:l.id,picked:l.picked});S.miss=S.miss.slice(0,8);}
+function apply(l,firstTest){stat(l.topic,l.ok);updateCard(l.id,l.ok,firstTest);if(!l.ok)addMiss(l);}
+function applyFree(l){/* Serbest pratikte doğru cevap aralığı uzatmaz, yanlış yarına tekrar ekler. */
+  stat(l.topic,l.ok);if(!S.cards[l.id]||!l.ok)updateCard(l.id,l.ok,false);if(!l.ok)addMiss(l);}
+
+/* ================= Soru nesnesi ================= */
+let QZ=null,LES=null;
+function mk(x){return{q:x,order:shuffle([0,1,2,3]),picked:null,tr:false};}
+
+/* ================= Dersler ================= */
+function lesQs(id){return qs().filter(x=>x.les===id&&!S.flags[x.id]);}
+function startLessonQuiz(id){
+  const items=shuffle(lesQs(id));if(!items.length)return;
+  LES=null;QZ={kind:"lesson",les:id,items,i:0,log:[],total:items.length,done:false};QZ.cur=mk(items[0]);render();
+}
+function finishLesson(){
+  const id=QZ.les,n=QZ.log.length,c=QZ.log.filter(l=>l.ok).length,p=n?c/n:0;
+  const rec=S.les[id]=S.les[id]||{done:false,best:0,tries:0};
+  rec.tries++;rec.best=Math.max(rec.best,Math.round(p*100));rec.d=today();
+  QZ.passed=p>=PASS;
+  if(QZ.passed){
+    const first=!rec.done;rec.done=true;
+    if(first){QZ.log.forEach(l=>{if(!S.cards[l.id])S.cards[l.id]=l.ok?{box:2,due:today()+INTERVALS[1]}:{box:1,due:today()+1};});QZ.firstPass=true;}
+    S.est=nDone()>=16?2:1;
+  }
+  save();QZ.done=true;render();
+}
+/* ================= Günlük set ================= */
+function pickFresh(n,exclude){
+  const lvl=S.est||1;
+  const pool=qs().filter(x=>!S.cards[x.id]&&usable(x)&&!(exclude&&exclude.has(x.id)));
+  const res=[];
+  for(let k=0;k<n;k++){
+    const cand=pool.filter(x=>!res.includes(x));
+    if(!cand.length)break;
+    const near=cand.filter(x=>Math.abs(x.lvl-lvl)<=1);
+    const src=near.length?near:cand;
+    const tw={};TOPICS.forEach(t=>{const a=accT(t);tw[t]=0.25+(1-(a==null?0.5:a));});
+    const topics=[...new Set(src.map(x=>x.topic))];
+    let r=Math.random()*topics.reduce((s,t)=>s+tw[t],0),tp=topics[topics.length-1];
+    for(const t of topics){r-=tw[t];if(r<=0){tp=t;break;}}
+    const items=src.filter(x=>x.topic===tp);
+    const best=Math.min(...items.map(x=>Math.abs(x.lvl-lvl)));
+    const c2=items.filter(x=>Math.abs(x.lvl-lvl)===best);
+    res.push(c2[Math.floor(Math.random()*c2.length)]);
+  }
+  return res;
+}
+function buildDaily(){
+  const t=today();
+  const due=Object.keys(S.cards).filter(id=>S.cards[id].due<=t).sort((a,b)=>S.cards[a].due-S.cards[b].due||S.cards[a].box-S.cards[b].box).map(byId).filter(usable);
+  const items=due.slice(0,DAILY-MIN_NEW);const nRev0=items.length;
+  const fr=pickFresh(DAILY-items.length);fr.forEach(x=>items.push(x));
+  let extra=0;
+  if(items.length<DAILY){
+    const rest=Object.keys(S.cards).filter(id=>S.cards[id].due>t&&!items.some(i=>i.id===id)).sort((a,b)=>S.cards[a].box-S.cards[b].box).map(byId).filter(usable);
+    for(const x of rest){if(items.length>=DAILY)break;items.push(x);extra++;}
+  }
+  return{items:shuffle(items),nRev:nRev0+extra,nNew:fr.length};
+}
+function startDaily(){
+  const d=buildDaily();if(!d.items.length)return;
+  QZ={kind:"daily",items:d.items,i:0,log:[],total:d.items.length,done:false};QZ.cur=mk(QZ.items[0]);render();
+}
+function finishDaily(){S.sessions++;S.dailyDone=today();save();QZ.done=true;render();}
+
+/* ================= Serbest pratik ================= */
+function nextFree(){
+  const lvl=S.est||1;
+  const recent=QZ.log.slice(-6).map(l=>l.id);
+  const asked=new Set(QZ.log.map(l=>l.id));
+  const seen=Object.keys(S.cards).map(byId).filter(x=>usable(x)&&!recent.includes(x.id));
+  const seenNear=seen.filter(x=>Math.abs(x.lvl-lvl)<=1);
+  if(Math.random()<0.25){const f=pickFresh(1,asked);if(f.length)return f[0];}
+  const pool=seenNear.length?seenNear:seen;
+  if(pool.length){
+    const w=pool.map(x=>{const a=accT(x.topic);return (1/S.cards[x.id].box)*(1+2*(1-(a==null?.5:a)));});
+    let r=Math.random()*w.reduce((t,v)=>t+v,0);
+    for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i];}
+    return pool[pool.length-1];
+  }
+  const any=qs().filter(x=>usable(x)&&!recent.includes(x.id));
+  return any[Math.floor(Math.random()*any.length)];
+}
+function startFree(){QZ={kind:"free",log:[],i:0,done:false};QZ.cur=mk(nextFree());render();}
+function finishFree(){save();QZ.done=true;render();}
+
+/* ================= Soru akışı ================= */
+function pick(pos){
+  const c=QZ&&QZ.cur;if(!c||c.picked!==null)return;
+  c.picked=pos;const real=c.order[pos];const ok=real===c.q.a;
+  const l={id:c.q.id,lvl:c.q.lvl,topic:c.q.topic,ok,picked:c.q.opts[real],isNew:!S.cards[c.q.id]};
+  QZ.log.push(l);
+  if(QZ.kind==="lesson"){stat(l.topic,l.ok);if(!l.ok)addMiss(l);save();render(true);}
+  else{if(QZ.kind==="free")applyFree(l);else apply(l,false);save();render(true);}
+}
+function advance(){
+  if(!QZ)return;
+  if(QZ.kind==="free"){QZ.i=QZ.log.length;QZ.cur=mk(nextFree());render();return;}
+  QZ.i++;if(QZ.i>=QZ.items.length){(QZ.kind==="lesson"?finishLesson:finishDaily)();return;}QZ.cur=mk(QZ.items[QZ.i]);
+  render();
+}
+function toggleFlag(){
+  const id=QZ.cur.q.id;
+  if(S.flags[id]){delete S.flags[id];}else{S.flags[id]={d:today()};}
+  save();render(true);
+}
+
+/* ================= Claude özeti ve paket içe aktarma ================= */
+function claudeSummary(){
+  const total=qs().length,seen=Object.keys(S.cards).length,nd=nDone();
+  const tot={n:0,c:0};TOPICS.forEach(x=>{const r=win(x,0,13);tot.n+=r.n;tot.c+=r.c;});
+  const lessons=LESSONS.map((l,i)=>{const r=S.les[l.id];return (i+1)+". "+l.title+" ("+LV[l.lvl]+"): "+(r&&r.done?"tamam, en iyi %"+r.best:r&&r.tries?"denedim, en iyi %"+r.best:i===nd?"sıradaki":"henüz değil");}).join("\n");
+  const lines=TOPICS.map(x=>{
+    const a=win(x,0,13),b=win(x,14,41),all=accAll(x),tr=trend(x);
+    let s="- "+x+": "+(a.n?"son 14 gün "+pct(a.c/a.n)+" ("+a.n+" cevap)":"son 14 günde cevap yok");
+    if(b.n)s+=", önceki 4 hafta "+pct(b.c/b.n)+" ("+b.n+" cevap)";
+    if(!a.n&&all!=null)s+=", genel "+pct(all);
+    if(tr===1)s+=" → yükseliyor";if(tr===-1)s+=" → geriliyor";
+    return s;
+  }).join("\n");
+  const miss=S.miss.slice(0,8).map(m=>{const x=byId(m.id);return x?"- ["+x.topic+", "+LV[x.lvl]+"] "+x.text+" → doğrusu \""+x.opts[x.a]+"\", ben \""+m.picked+"\" seçtim":null;}).filter(Boolean).join("\n");
+  const flagged=Object.keys(S.flags).map(byId).filter(Boolean).slice(0,10).map(x=>"- ["+x.topic+", "+LV[x.lvl]+"] "+x.text+" (seçenekler: "+x.opts.join(" / ")+"; uygulamadaki cevap: "+x.opts[x.a]+")").join("\n");
+  return "Ben Türkçe konuşan biriyim ve Latin Amerika İspanyolcası öğreniyorum (sıfırdan başladım; vosotros yok, ustedes kullanılır). Aşağıda uygulamamın ilerleme özeti var. Buna göre bana yeni bir soru paketi hazırla.\n\n"
+   +"DURUM\n- Tamamladığım ders: "+nd+"/"+LESSONS.length+".\n"
+   +"- Soru bankası sürümü "+(typeof BANK_VERSION!=="undefined"?BANK_VERSION:1)+", toplam "+total+" soru; bunlardan "+seen+" tanesini gördüm.\n"
+   +"- Son 14 günde toplam "+(tot.n?pct(tot.c/tot.n)+" doğru ("+tot.n+" cevap)":"cevap yok")+".\n\n"
+   +"DERSLER\n"+lessons+"\n\n"
+   +"KONULARA GÖRE\n"+lines+"\n"
+   +(miss?"\nSON HATALARIM\n"+miss+"\n":"")
+   +(flagged?"\nHATALI BULDUĞUM SORULAR (düzeltilmiş hallerini de pakete ekle)\n"+flagged+"\n":"")
+   +"\nİSTEDİĞİM\n1. 40 yeni soru yaz. Yalnızca tamamladığım derslerin konularından yaz. Gerilediğim konularda daha kolay, yükseldiğim konularda daha zor sorular koy. Son hatalarıma benzer ama farklı cümleler kullan.\n"
+   +"2. Latin Amerika İspanyolcası kullan (ustedes, carro/auto, computadora, celular gibi).\n"
+   +"3. Her soruda yalnızca bir seçenek doğru olsun. Başka bir seçenek de kabul edilebiliyorsa soruyu yeniden yaz. Emin olmadığın hiçbir bilgiyi yazma.\n"
+   +"4. Cevabı yalnızca bir JSON listesi olarak, tek bir kod bloğu içinde ver. Başka metin ekleme.\n\n"
+   +"FORMAT (her soruda tam olarak şu alanlar olsun):\n"
+   +"{\"lvl\":1,\"topic\":\"Ser, estar, tener\",\"text\":\"Mi hermano ___ en México.\",\"opts\":[\"está\",\"es\",\"están\",\"soy\"],\"a\":0,\"why\":\"Yer bildirmek için estar kullanılır.\",\"tr\":\"Kardeşim Meksika'da.\",\"otr\":[\"estar (o)\",\"ser (o)\",\"estar (onlar)\",\"ser (ben)\"]}\n"
+   +"- lvl: 1=A1, 2=A2, 3=B1\n"
+   +"- topic şunlardan biri olmalı: "+TOPICS.join(", ")+"\n"
+   +"- text: bir tane ___ (üç alt çizgi) içeren İspanyolca cümle (ya da boşluksuz kısa soru), en çok 300 karakter\n"
+   +"- opts: 4 farklı kısa seçenek; a: doğru seçeneğin sırası (0-3)\n"
+   +"- why: kısa Türkçe açıklama; tr: tamamlanmış cümlenin Türkçesi; otr: her seçenek için kısa Türkçe karşılık (4 adet, opts ile aynı sırada)";
+}
+function importPack(txt){
+  const t=String(txt||"").trim();const a=t.indexOf("["),b=t.lastIndexOf("]");
+  if(a<0||b<a)return{err:"Paket bulunamadı. Claude'un verdiği, [ ile başlayan listeyi yapıştır."};
+  let arr;try{arr=JSON.parse(t.slice(a,b+1));}catch(e){return{err:"Metin okunamadı. Listenin tamamını, baştan sona kopyaladığından emin ol."};}
+  if(!Array.isArray(arr))return{err:"Beklenen biçimde bir liste değil."};
+  if(arr.length>500)return{err:"Tek seferde en fazla 500 soru eklenebilir."};
+  const have=new Set(qs().map(keyOf));let add=0,bad=0,dup=0;const stamp=Date.now().toString(36);
+  arr.forEach((x,i)=>{
+    if(!validQ(x)){bad++;return;}
+    const k=keyOf(x);if(have.has(k)){dup++;return;}
+    have.add(k);S.packs.push(cleanQ(x,"p"+stamp+"-"+i));add++;
+  });
+  dirty();save();return{add,bad,dup};
+}
+
+/* ================= Yedek ================= */
+function backupText(){return JSON.stringify({app:"gunluk-ispanyolca",v:2,at:new Date().toISOString(),state:S});}
+function parseBackup(txt){
+  let o;try{o=JSON.parse(String(txt||"").trim());}catch(e){return{err:"Metin okunamadı. Yedeğin tamamını, baştan sona yapıştırdığından emin ol."};}
+  if(!o||o.app!=="gunluk-ispanyolca"||!o.state||typeof o.state!=="object"||!o.state.cards||!o.state.stats)return{err:"Bu bir Günlük İspanyolca yedeği gibi görünmüyor."};
+  const st=norm(o.state);
+  st.packs=st.packs.filter(x=>validQ(x)&&typeof x.id==="string"&&x.id.length<40).map(x=>cleanQ(x,x.id));
+  st.vpacks=st.vpacks.filter(x=>x&&typeof x.id==="string"&&x.id.length<40&&(x.k==="w"?validVW(x):x.k==="p"?validVP(x):false)).map(x=>x.k==="w"?cleanVW(x,x.id,Number.isInteger(x.r)?x.r:1001):cleanVP(x,x.id));
+  return{state:st,at:o.at};
+}
+function copyText(btn,text,onOk,onFail){
+  try{navigator.clipboard.writeText(text).then(()=>{if(onOk)onOk();else flashBtn(btn,"Kopyalandı");},()=>{onFail();});}catch(e){onFail();}
+}
+let MSG={pack:"",backup:"",restore:""},PK_TXT="",RS_TXT="",BK_SHOW="",PENDING=null,RESET_ARM=false;
+
+/* ================= Görünümler ================= */
+function homeView(){
+  let h="";
+  if(SAVE_ERR)h+='<section class="card note"><h3>İlerleme kaydedilemiyor</h3><p>Tarayıcı veri kaydına izin vermiyor. Özel gezinme açıksa kapat. Yine de Daha fazla sekmesinden yedek alabilirsin.</p></section>';
+  if(!standalone()&&!S.hideInstall){
+    h+='<section class="card note"><h3>Önce ana ekrana ekle</h3><p>Safari\'de Paylaş düğmesine, sonra <b>Ana Ekrana Ekle</b>\'ye dokun. Uygulamayı her zaman bu ikondan aç. Safari ile ikon verileri ayrı saklar, bu yüzden ilk dersi ikondan yap.</p><div class="row"><button class="btn small" data-act="hideinstall">Anladım</button></div></section>';
+  }
+  const nd=nDone(),next=lesNext(),dailyDone=S.dailyDone===today();
+  if(nd===0){
+    h+='<section class="card hero"><h2>İspanyolcaya sıfırdan başlıyoruz</h2><p class="muted">Önce ilk ders: alfabe ve okunuş. Okuması beş dakika sürer, ardından kısa bir alıştırma gelir. İspanyolca yazıldığı gibi okunan bir dil, başlangıç göründüğünden kolay.</p><div class="row"><button class="btn primary" data-act="lopen" data-id="'+LESSONS[0].id+'">1. dersi aç</button></div></section>';
+    h+=vHomeCard();
+    return h;
+  }
+  const weak=weakTopics(),d=buildDaily();
+  h+='<section class="card"><div class="levelbox"><div class="lvl">'+nd+'/'+LESSONS.length+'</div><div><div class="label">Ders ilerlemesi</div><p class="muted">'+(next?'Sıradaki: '+(lesIndex(next.id)+1)+'. '+esc(next.title):'Tüm dersleri tamamladın.')+'</p></div></div>'
+    +(weak.length?'<div><div class="label" style="margin-bottom:6px">Şu an en zayıf konuların</div><div class="chips">'+weak.map(x=>'<span class="chip">'+esc(x)+(accT(x)!=null?' · '+pct(accT(x)):'')+'</span>').join("")+'</div></div>':'')
+    +(next?'<div class="row"><button class="btn small" data-act="lopen" data-id="'+next.id+'">'+(S.les[next.id]&&S.les[next.id].tries?'Derse devam':'Sıradaki dersi aç')+'</button></div>':'')+'</section>';
+  if(dailyDone){
+    h+='<section class="card"><h3>Bugünkü set tamam</h3><p class="muted">Yarınki tekrarlar zamanı gelince açılır. İstersen şimdi serbest pratik yapabilirsin.</p></section>';
+  }else if(d.items.length){
+    h+='<section class="card hero"><div class="label">Bugünkü set</div><h2>'+d.items.length+' soru, yaklaşık '+Math.max(4,Math.round(d.items.length*1.2))+' dakika</h2>'
+      +'<p class="muted">'+d.nRev+' tekrar (öğrendiğin derslerden) · '+d.nNew+' yeni</p>'
+      +'<div class="row"><button class="btn primary" data-act="startdaily">Başla</button></div></section>';
+  }
+  h+=vHomeCard();
+  h+='<section class="card'+(dailyDone?' hero':'')+'"><h3>Serbest pratik</h3><p class="muted">İstediğin kadar, öğrendiğin derslerden. Doğru bilmek tekrar aralığını uzatmaz, yanlış yapmak yarına tekrar ekler.</p>'
+    +'<div class="row"><button class="btn primary" data-act="startfree">Pratik yap</button></div></section>';
+  if(S.sessions>0&&Date.now()-S.lastBackup>7*DAY){
+    h+='<section class="card note"><h3>Yedek zamanı</h3><p>'+(S.lastBackup?'Son yedeğin 7 günden eski.':'Henüz yedek almadın.')+' Daha fazla sekmesinden alabilirsin.</p></section>';
+  }
+  return h;
+}
+
+function dersView(){
+  const nd=nDone(),next=lesNext(),n=LESSONS.length;
+  let h='<section class="card hero"><div class="label">Ders ilerlemen</div><h2>'+nd+' / '+n+' ders tamam</h2>'
+    +'<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+nd+'"><i style="width:'+Math.round(nd/n*100)+'%;background:var(--accent-ink)"></i></div>'
+    +'<p class="muted">'+(next?'Sıradaki: '+(lesIndex(next.id)+1)+'. '+esc(next.title):'Tüm dersleri tamamladın. Daha fazla sekmesinden Claude ile yeni sorular ekleyebilirsin.')+'</p>'
+    +(next?'<div class="row"><button class="btn primary" data-act="lopen" data-id="'+next.id+'">'+(S.les[next.id]&&S.les[next.id].tries?'Derse devam':'Derse başla')+'</button></div>':'')+'</section>';
+  h+='<section class="card"><h2>Tüm dersler</h2><p class="muted">Her ders: kısa anlatım, örnekler, alıştırma. Alıştırmada %70 doğru yaparsan sıradaki ders açılır. Biten dersleri istediğin zaman tekrar okuyabilirsin.</p><div class="lrows">'
+    +LESSONS.map((L,i)=>{
+      const r=S.les[L.id],done=lesDone(L.id),open=i===0||lesDone(LESSONS[i-1].id),cur=!done&&open;
+      const st=done?'<span class="chip up">%'+r.best+'</span>':cur?'<span class="chip">sıradaki</span>':'<span class="muted">kilitli</span>';
+      return '<button class="lrow'+(cur?' cur':'')+'" data-act="lopen" data-id="'+L.id+'"'+(open?'':' disabled')+'><span class="n">'+String(i+1).padStart(2,"0")+'</span><span><b>'+esc(L.title)+'</b><small>'+esc(L.topic)+' · '+LV[L.lvl]+'</small></span>'+st+'</button>';
+    }).join("")+'</div></section>';
+  return h+(Object.keys(S.stats).length?statsView():'');
+}
+function statsView(){
+  const rows=weakOrder().map(x=>{
+    const s=S.stats[x],a=accT(x),tr=trend(x);
+    const weak=s&&s.n>=2&&a<0.75;
+    return '<div class="trow"><div>'+esc(x)+(tr===1?' <span class="chip up">yükseliyor</span>':tr===-1?' <span class="chip down">geriliyor</span>':weak?' <span class="chip">zayıf</span>':'')+'</div>'
+      +'<div class="bar"><i class="'+(weak?'weak':'')+'" style="width:'+(a==null?0:Math.round(a*100))+'%"></i></div>'
+      +'<div class="num">'+(a==null?'henüz yok':pct(a)+' · '+(s?s.n:0)+' soru')+'</div></div>';
+  }).join("");
+  const counts=[0,0,0,0,0];Object.values(S.cards).forEach(c=>{if(c.box>=1&&c.box<=5)counts[c.box-1]++;});
+  const dueNow=Object.values(S.cards).filter(c=>c.due<=today()).length;
+  const bx=counts.map((n,i)=>'<div class="bx"><b>'+n+'</b><span>Kutu '+(i+1)+'<br>'+INTERVALS[i]+' günde bir</span></div>').join("");
+  return '<section class="card"><h2>Konulara göre doğruluk</h2><p class="muted">Son 14 gün öncelikli. Yeterli cevap yoksa tüm zamanların ortalaması gösterilir.</p>'+rows+'</section>'
+    +'<section class="card"><h2>Tekrar kutuların</h2><p class="muted">Yanlış yaptığın soru 1. kutuya girer ve yarın tekrar gelir. Her doğru cevapta bir kutu ilerler, aralık uzar. Şu an tekrar sırası gelen: <b>'+dueNow+'</b>. Gördüğün soru: <b>'+Object.keys(S.cards).length+'</b> / '+qs().length+'.</p><div class="boxes">'+bx+'</div></section>';
+}
+
+function lessonView(){
+  const i=lesIndex(LES.id),L=LESSONS[i],nq=lesQs(L.id).length;
+  return '<div class="qtop"><button class="btn small ghost" data-act="lclose">Kapat</button><span class="tag">DERS '+(i+1)+' / '+LESSONS.length+' · '+LV[L.lvl]+'</span></div>'
+    +'<section class="card"><div class="tag">'+esc(L.topic)+'</div><h2>'+esc(L.title)+'</h2>'+L.p.map(x=>'<p>'+esc(x)+'</p>').join("")+'</section>'
+    +'<section class="card"><h3>Örnekler</h3>'+L.e.map((e,k)=>'<div class="ex"><div class="exes">'+esc(e[0])+'</div><div class="muted">'+esc(e[1])+'</div>'+(vSpeechOK()?'<button class="btn small" data-act="lspeak" data-k="'+k+'">Dinle</button>':'')+'</div>').join("")+'</section>'
+    +(L.t?'<section class="card note"><h3>Not</h3><p>'+esc(L.t)+'</p></section>':'')
+    +'<div class="row"><button class="btn primary" data-act="lquiz">Alıştırmaya geç ('+nq+' soru)</button></div>';
+}
+function lessonResult(){
+  const i=lesIndex(QZ.les),L=LESSONS[i],n=QZ.log.length,c=QZ.log.filter(l=>l.ok).length,nx=LESSONS[i+1];
+  const msg=QZ.passed?(QZ.firstPass?(nx?'Ders tamam. Sıradaki ders açıldı: '+esc(nx.title)+'. Bu dersin soruları artık günlük sete tekrar olarak girecek.':'Son dersi de tamamladın.'):'Bu ders zaten tamamdı. Güzel tekrar.'):'Geçmek için %'+Math.round(PASS*100)+' gerekiyordu. Dersi bir daha okuyup tekrar deneyebilirsin, acele yok.';
+  return '<section class="card hero"><h2>'+c+'/'+n+' doğru</h2><p class="muted">'+msg+'</p></section>'
+    +'<section class="card"><h2>Yanlışların</h2>'+missList(QZ.log)+'</section>'
+    +'<div class="row">'+(QZ.passed?'<button class="btn primary" data-act="done">Derslere dön</button>':'<button class="btn primary" data-act="lopen" data-id="'+L.id+'">Dersi tekrar oku</button><button class="btn ghost" data-act="done">Derslere dön</button>')+'</div>';
+}
+
+function moreView(){
+  const lastB=S.lastBackup?fmtDay(Math.floor(S.lastBackup/DAY)):"hiç alınmadı";
+  const canShare=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(["x"],"x.json",{type:"application/json"})]}));}catch(e){return false;}})();
+  const flagged=Object.keys(S.flags).map(byId).filter(Boolean);
+  const m=(o)=>o&&o.t?'<p class="msg '+o.k+'">'+esc(o.t)+'</p>':'';
+  const tm=temaNow(),tb=(v,l)=>'<button class="btn small" data-act="tema" data-v="'+v+'" aria-pressed="'+(tm===v)+'">'+l+'</button>';
+  return '<section class="card"><h2>Görünüm</h2><p class="muted">Yumuşak: gözü daha az yoran sıcak tonlar, telefonun açık/koyu ayarını izler. Gece: her zaman koyu. Klasik: ilk hâli. Bu seçim yedeğe ve sıfırlamaya karışmaz.</p>'
+    +'<div class="seg">'+tb("klasik","Klasik")+tb("yumusak","Yumuşak")+tb("gece","Gece")+'</div></section>'
+    +'<section class="card"><h2>Claude ile devam et</h2><p class="muted">Yeni bir Claude sohbetinde bu özeti yapıştır. Claude, seviyene ve hatalarına göre yeni sorular hazırlar. Hazırladığı listeyi aşağıdan uygulamaya eklersin.</p>'
+    +'<textarea id="cs" readonly rows="9">'+esc(claudeSummary())+'</textarea>'
+    +'<div class="row"><button class="btn small" data-act="copysum">Özeti kopyala</button><a class="btn small" href="https://claude.ai/new" target="_blank" rel="noopener">Claude\'u aç</a></div></section>'
+    +'<section class="card"><h2>Claude\'un hazırladığı soruları ekle</h2><p class="muted">Claude\'un verdiği listeyi (köşeli parantezle başlayan) buraya yapıştır. Hatalı biçimli sorular atlanır, bankadakilerle aynı olanlar eklenmez.</p>'
+    +'<textarea id="pk" rows="5" placeholder="[ { &quot;lvl&quot;: 3, ... } ]">'+esc(PK_TXT)+'</textarea>'
+    +'<div class="row"><button class="btn small primary" data-act="addpack">Pakete ekle</button></div>'+m(MSG.pack)
+    +'<p class="muted">Eklenen paket sayısı: '+S.packs.length+' soru.</p></section>'
+    +vMoreSection()
+    +'<section class="card"><h2>Yedek</h2><p class="muted">İlerlemen sadece bu telefonda saklanır. Son yedek: <b>'+esc(lastB)+'</b>. Yedeği Notlar\'a ya da kendine bir mesaja yapıştırabilirsin.</p>'
+    +'<div class="row"><button class="btn small primary" data-act="copybackup">Yedeği kopyala</button>'+(canShare?'<button class="btn small" data-act="sharebackup">Dosya olarak paylaş</button>':'')+'</div>'+m(MSG.backup)
+    +(BK_SHOW?'<p class="muted">Otomatik kopyalama çalışmadı. Aşağıdaki metni seçip kopyala:</p><textarea id="bk" readonly rows="5">'+esc(BK_SHOW)+'</textarea>':'')
+    +'<h3 style="margin-top:6px">Yedekten geri yükle</h3>'
+    +'<textarea id="rs" rows="4" placeholder="Yedek metnini buraya yapıştır">'+esc(RS_TXT)+'</textarea>'
+    +'<div class="row"><input type="file" id="rf" accept="application/json,text/plain,.json,.txt"><button class="btn small" data-act="previewrestore">Önizle</button></div>'+m(MSG.restore)
+    +(PENDING?'<div class="why"><b>Yedek bulundu</b>Tarih: '+esc(PENDING.at?String(PENDING.at).slice(0,10):"bilinmiyor")+'<br>Tamamlanan ders: '+LESSONS.filter(l=>PENDING.state.les&&PENDING.state.les[l.id]&&PENDING.state.les[l.id].done).length+'<br>Gördüğü soru: '+Object.keys(PENDING.state.cards).length+' · eklenmiş paket sorusu: '+PENDING.state.packs.length+'<br>Kelime ve kalıp kartı: '+Object.keys(PENDING.state.vcards).length+' · eklenmiş kelime paketi: '+PENDING.state.vpacks.length+'<br><br>Geri yüklersen şu anki ilerlemenin yerine geçer. Bir adım geri alabilirsin.</div><div class="row"><button class="btn small primary" data-act="dorestore">Geri yükle</button><button class="btn small ghost" data-act="cancelrestore">Vazgeç</button></div>':'')
+    +(localStorage_has(UNDO)?'<div class="row"><button class="btn small ghost" data-act="undo">Son geri yüklemeyi geri al</button></div>':'')
+    +'</section>'
+    +'<section class="card"><h2>Hatalı işaretlediğin sorular</h2>'
+    +(flagged.length?'<p class="muted">Bunlar artık sorulmuyor. Claude özetine de ekleniyor.</p>'+flagged.map(x=>'<div class="miss"><div>'+blankify(x.text)+'</div><div class="muted">Uygulamadaki cevap: '+esc(x.opts[x.a])+'</div><div class="row"><button class="btn small ghost" data-act="unflag" data-id="'+esc(x.id)+'">İşareti kaldır</button></div></div>').join(""):'<p class="muted">Henüz yok. Bir soruyu cevapladıktan sonra "Bu soru hatalı" diyerek işaretleyebilirsin.</p>')
+    +'</section>'
+    +'<section class="card"><h2>Nasıl çalışır</h2><ul class="plain"><li><b>Dersler:</b> '+LESSONS.length+' kısa ders, sırayla açılır. Her ders: anlatım, örnekler, alıştırma. %70 doğru yaparsan sıradaki ders açılır.</li>'
+    +'<li><b>Günlük set:</b> '+DAILY+' soru. Öğrendiğin derslerden tekrar sırası gelenler, sonra pekiştirme.</li>'
+    +'<li><b>Tekrar:</b> Yanlış soru yarın, doğru olursa 2, 4, 7 ve 14 gün sonra tekrar gelir.</li>'
+    +'<li><b>Serbest pratik:</b> Günlük setten bağımsız, sınırsız. Çoğu pekiştirme, ara sıra yeni soru.</li>'
+    +'<li><b>Kelime sekmesi:</b> yaklaşık 400 çekirdek kelime ve günlük kalıplar. Derslerden bağımsız, istediğin zaman başlayabilirsin. Yeni kart önce tanıtılır, sonda kısa bir soruyla pekiştirilir. Tekrarlar kart, eşleştirme, çoktan seçmeli, boşluk doldurma ve dinleme egzersizleriyle gelir. Aralıklı tekrar mantığı aynıdır.</li>'
+    +'<li><b>Gerileme ve ilerleme:</b> Konu doğruluğu son 14 güne göre hesaplanır. Gerilediğin konu daha sık gelir.</li>'
+    +'<li><b>Çevrimdışı:</b> Ana ekrandaki ikondan açtığında internet gerekmez.</li></ul></section>'
+    +'<section class="card"><h2>Sıfırla</h2><p class="muted">Tüm ilerlemeni siler. Önce yedek almanı öneririm.</p><div class="row">'
+    +(RESET_ARM?'<button class="btn small danger" data-act="reset">Evet, her şeyi sil</button><button class="btn small ghost" data-act="resetcancel">Vazgeç</button>':'<button class="btn small ghost" data-act="resetarm">Sıfırla</button>')
+    +'</div></section>';
+}
+const TEMA_KEY="gunluk-ispanyolca-tema";
+function temaNow(){const t=document.documentElement.getAttribute("data-tema");return t==="yumusak"||t==="gece"?t:"klasik";}
+function setTema(v){
+  if(v==="yumusak"||v==="gece")document.documentElement.setAttribute("data-tema",v);else document.documentElement.removeAttribute("data-tema");
+  try{if(v==="klasik")localStorage.removeItem(TEMA_KEY);else localStorage.setItem(TEMA_KEY,v);}catch(e){}
+}
+function localStorage_has(k){try{return localStorage.getItem(k)!==null;}catch(e){return false;}}
+
+/* ---- Soru ekranları ---- */
+function quizHead(){
+  if(QZ.kind==="free"){
+    return '<div class="qtop"><button class="btn small ghost" data-act="'+(QZ.done?'done':'finishfree')+'">'+(QZ.done?'Kapat':'Bitir')+'</button><span class="tag">SERBEST PRATİK'+(QZ.done?'':' · '+QZ.log.length+' cevap')+'</span></div>';
+  }
+  const n=QZ.total,done=QZ.done?n:QZ.i;
+  return '<div class="qtop"><button class="btn small ghost" data-act="quit">'+(QZ.done?'Kapat':'Çık')+'</button><span class="tag">'+(QZ.kind==="lesson"?'DERS '+(lesIndex(QZ.les)+1)+' ALIŞTIRMASI':'GÜNLÜK SET')+(QZ.done?'':' · '+(QZ.i+1)+'/'+n)+'</span></div>'
+    +'<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(done/n*100)+'%"></i></div>';
+}
+function quizView(){
+  if(QZ.done)return QZ.kind==="lesson"?lessonResult():QZ.kind==="free"?freeResult():dailyResult();
+  const c=QZ.cur,x=c.q,answered=c.picked!==null,fb=true;
+  let h='<section class="card"><div class="tag">'+esc(x.topic)+(fb?' · '+LV[x.lvl]:'')+'</div><div class="qtext">'+blankify(x.text)+'</div><div class="opts">';
+  c.order.forEach((real,pos)=>{
+    let cls="opt";
+    if(answered){if(fb){if(real===x.a)cls+=" ok";else if(pos===c.picked)cls+=" no";}else if(pos===c.picked)cls+=" sel";}
+    h+='<button class="'+cls+'" data-act="pick" data-i="'+pos+'"'+(answered?' disabled':'')+'>'+esc(x.opts[real])+(answered&&fb&&c.tr?'<span class="g">'+esc(x.otr[real])+'</span>':'')+'</button>';
+  });
+  h+='</div>';
+  if(answered&&fb){
+    const ok=c.order[c.picked]===x.a,last=(QZ.kind==="daily"||QZ.kind==="lesson")&&QZ.i+1>=QZ.items.length;
+    h+='<div class="why"><b>'+(ok?'Doğru':'Doğrusu: '+esc(x.opts[x.a]))+'</b>'+esc(x.why)+(c.tr?'<div class="trline"><b>Türkçesi</b>'+esc(x.tr)+'</div>':'')+'</div>'
+      +'<div class="row"><button class="btn" data-act="tr">'+(c.tr?'Türkçeyi gizle':'Türkçesini göster')+'</button>'+(vSpeechOK()&&x.text.indexOf("___")>=0?'<button class="btn" data-act="qspeak">Dinle</button>':'')+'<button class="btn primary" data-act="next">'+(last?'Bitir':'Sonraki')+'</button></div>'
+      +'<button class="flag'+(S.flags[x.id]?' on':'')+'" data-act="flag">'+(S.flags[x.id]?'Hatalı olarak işaretlendi (geri almak için dokun)':'Bu soru hatalı')+'</button>';
+  }
+  return h+'</section>';
+}
+function missList(log){
+  const wrong=log.filter(l=>!l.ok);
+  if(!wrong.length)return '<p class="muted">Hiç yanlışın yok.</p>';
+  return wrong.map(l=>{const x=byId(l.id);if(!x)return "";
+    return '<div class="miss"><div>'+blankify(x.text)+'</div><div class="muted">'+esc(x.tr)+'</div><div class="muted">Sen: '+esc(l.picked)+' · Doğrusu: <b style="color:var(--good)">'+esc(x.opts[x.a])+'</b></div><div>'+esc(x.why)+'</div></div>';}).join("");
+}
+function dailyResult(){
+  const c=QZ.log.filter(l=>l.ok).length,t=today();
+  const tomorrow=Object.values(S.cards).filter(k=>k.due<=t+1).length;
+  return '<section class="card hero"><h2>'+c+'/'+QZ.log.length+' doğru</h2><p class="muted">'+(tomorrow?'Yarın '+tomorrow+' soru tekrar karşına çıkacak.':'Yarın için bekleyen tekrar yok.')+'</p></section>'
+    +'<section class="card"><h2>Bugünkü yanlışların</h2>'+missList(QZ.log)+'</section><div class="row"><button class="btn primary" data-act="done">Tamam</button></div>';
+}
+function freeResult(){
+  const n=QZ.log.length,c=QZ.log.filter(l=>l.ok).length,nw=QZ.log.filter(l=>l.isNew).length;
+  if(!n)return '<section class="card"><h2>Bu sefer soru çözmedin</h2><p class="muted">İstediğin zaman tekrar başlayabilirsin.</p></section><div class="row"><button class="btn primary" data-act="done">Tamam</button></div>';
+  return '<section class="card hero"><h2>'+n+' soru, '+c+' doğru</h2><p class="muted">'+nw+' yeni soru gördün, '+(n-nw)+' soruyla öğrendiklerini pekiştirdin.</p></section>'
+    +'<section class="card"><h2>Yanlışların</h2><p class="muted">Yanlış yaptıkların yarınki tekrar listene eklendi.</p>'+missList(QZ.log)+'</section><div class="row"><button class="btn primary" data-act="done">Tamam</button></div>';
+}
+
+/* ================= Çizim ve yönlendirme ================= */
+let V="bugun";
+function render(keep){
+  const app=document.getElementById("app"),tabs=document.getElementById("tabs");
+  if(VQ){
+    document.body.classList.add("noTabs");tabs.innerHTML="";
+    app.innerHTML=vHead()+vQuizView();
+    if(!keep){try{window.scrollTo(0,0);}catch(e){}}
+    return;
+  }
+  if(QZ){
+    document.body.classList.add("noTabs");tabs.innerHTML="";
+    app.innerHTML=quizHead()+quizView();
+    if(!keep){try{window.scrollTo(0,0);}catch(e){}}
+    return;
+  }
+  if(LES){
+    document.body.classList.add("noTabs");tabs.innerHTML="";
+    app.innerHTML=lessonView();
+    if(!keep){try{window.scrollTo(0,0);}catch(e){}}
+    return;
+  }
+  document.body.classList.remove("noTabs");
+  const t=(id,name)=>'<a href="#'+id+'"'+(V===id?' aria-current="page"':'')+'>'+name+'</a>';
+  app.innerHTML='<div class="top"><div class="brand">Günlük İspanyolca<small>10–15 dk</small></div></div>'+(V==="dersler"?dersView():V==="daha"?moreView():V==="kelime"?vHomeView():homeView());
+  tabs.innerHTML='<div class="tabbar"><nav aria-label="Bölümler">'+t("bugun","Bugün")+t("dersler","Dersler")+t("kelime","Kelime")+t("daha","Daha fazla")+'</nav></div>';
+}
+function route(){const h=(location.hash||"").replace("#","");V=["bugun","dersler","kelime","daha"].includes(h)?h:"bugun";render();}
+
+/* ================= Olaylar ================= */
+function flashBtn(btn,m){const o=btn.textContent;btn.textContent=m;setTimeout(()=>{btn.textContent=o;},1800);}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-act]");if(!t)return;
+  const a=t.dataset.act;
+  if(a.indexOf("v:")===0){vClick(a.slice(2),t);return;}
+  if(a==="lopen"){const i=lesIndex(t.dataset.id);if(i>=0&&(i===0||lesDone(LESSONS[i-1].id))){QZ=null;LES={id:t.dataset.id};render();}}
+  else if(a==="lclose"){LES=null;render();}
+  else if(a==="lquiz")startLessonQuiz(LES.id);
+  else if(a==="lspeak"){vSpeak(LESSONS[lesIndex(LES.id)].e[+t.dataset.k][0]);}
+  else if(a==="qspeak"){const c=QZ&&QZ.cur;if(c)vSpeak(c.q.text.replace("___",c.q.opts[c.q.a]));}
+  else if(a==="startdaily")startDaily();
+  else if(a==="startfree")startFree();
+  else if(a==="finishfree")finishFree();
+  else if(a==="pick")pick(+t.dataset.i);
+  else if(a==="next")advance();
+  else if(a==="tr"){QZ.cur.tr=!QZ.cur.tr;render(true);}
+  else if(a==="flag")toggleFlag();
+  else if(a==="quit"||a==="done"){QZ=null;render();}
+  else if(a==="hideinstall"){S.hideInstall=true;save();render();}
+  else if(a==="copysum"){const ta=document.getElementById("cs");copyText(t,ta.value,null,()=>{ta.focus();ta.select();flashBtn(t,"Metni seçtim, kopyala");});}
+  else if(a==="addpack"){
+    PK_TXT=document.getElementById("pk").value;const r=importPack(PK_TXT);
+    if(r.err)MSG.pack={k:"bad",t:r.err};
+    else{MSG.pack={k:r.add?"ok":"bad",t:r.add+" soru eklendi"+(r.dup?", "+r.dup+" tanesi zaten bankada vardı":"")+(r.bad?", "+r.bad+" tanesi biçim hatası nedeniyle atlandı":"")+"."};if(r.add)PK_TXT="";}
+    render();
+  }
+  else if(a==="copybackup"){
+    const txt=backupText();
+    copyText(t,txt,()=>{S.lastBackup=Date.now();save();BK_SHOW="";MSG.backup={k:"ok",t:"Yedek kopyalandı. Notlar'a ya da kendine bir mesaja yapıştır."};render();},
+      ()=>{BK_SHOW=txt;MSG.backup={k:"bad",t:"Otomatik kopyalama çalışmadı."};render();});
+  }
+  else if(a==="sharebackup"){
+    const txt=backupText(),name="ispanyolca-yedek-"+isoDay(today())+".json";
+    (async()=>{
+      try{const file=new File([txt],name,{type:"application/json"});
+        if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"İspanyolca yedek"});S.lastBackup=Date.now();save();MSG.backup={k:"ok",t:"Yedek paylaşıldı."};render();return;}
+      }catch(err){if(err&&err.name==="AbortError")return;}
+      MSG.backup={k:"bad",t:"Bu cihaz dosya paylaşımını desteklemiyor. Yedeği kopyala yolunu kullan."};render();
+    })();
+  }
+  else if(a==="previewrestore"){
+    RS_TXT=document.getElementById("rs").value;const r=parseBackup(RS_TXT);
+    if(r.err){PENDING=null;MSG.restore={k:"bad",t:r.err};}else{PENDING=r;MSG.restore={k:"ok",t:""};}
+    render();
+  }
+  else if(a==="cancelrestore"){PENDING=null;RS_TXT="";MSG.restore="";render();}
+  else if(a==="dorestore"&&PENDING){
+    try{localStorage.setItem(UNDO,JSON.stringify(S));}catch(err){}
+    S=PENDING.state;dirty();save();PENDING=null;RS_TXT="";MSG.restore={k:"ok",t:"Yedek geri yüklendi."};render();
+  }
+  else if(a==="undo"){
+    try{const u=JSON.parse(localStorage.getItem(UNDO));if(u&&u.cards){S=norm(u);dirty();save();localStorage.removeItem(UNDO);MSG.restore={k:"ok",t:"Geri alındı."};}}catch(err){MSG.restore={k:"bad",t:"Geri alınamadı."};}
+    render();
+  }
+  else if(a==="tema"){setTema(t.dataset.v);render(true);}
+  else if(a==="unflag"){delete S.flags[t.dataset.id];save();render();}
+  else if(a==="resetarm"){RESET_ARM=true;render();}
+  else if(a==="resetcancel"){RESET_ARM=false;render();}
+  else if(a==="reset"){try{localStorage.setItem(UNDO,JSON.stringify(S));}catch(err){}S=fresh();dirty();save();RESET_ARM=false;render();}
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="pk")PK_TXT=e.target.value;
+  else if(e.target.id==="vpk")VPK_TXT=e.target.value;
+  else if(e.target.id==="rs")RS_TXT=e.target.value;
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="rf"&&e.target.files&&e.target.files[0]){
+    const fr=new FileReader();
+    fr.onload=()=>{RS_TXT=String(fr.result||"");const r=parseBackup(RS_TXT);if(r.err){PENDING=null;MSG.restore={k:"bad",t:r.err};}else{PENDING=r;MSG.restore={k:"ok",t:""};}render();};
+    fr.onerror=()=>{MSG.restore={k:"bad",t:"Dosya okunamadı."};render();};
+    fr.readAsText(e.target.files[0]);
+  }
+});
+window.addEventListener("hashchange",route);
+route();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+</script>
+</body>
+</html>
